@@ -61,12 +61,15 @@ function CertificationsSection() {
       <div className={s.certRows}>
         {others.map((certificate, index) => (
           <motion.article key={certificate.id} className={s.certRow} {...rise(0.06 + index * 0.05)}>
-            <div className={s.certIdentity}>
+            {certificate.preview && (
+              <a className={s.certRowPreview} href={certificate.href} target="_blank" rel="noreferrer" aria-label={`Verify ${certificate.title} certificate`}>
+                <img src={certificate.preview.src} alt={certificate.preview.alt} width="2200" height="1556" loading="lazy" decoding="async" />
+              </a>
+            )}
+            <div className={s.certRowCopy}>
               <p className={s.certIssuer}>{certificate.issuer}</p>
               <h3 className={s.certRowTitle}>{certificate.title}</h3>
               {certificate.issued && <p className={s.certIssued}>Issued {certificate.issued}</p>}
-            </div>
-            <div className={s.certRowCopy}>
               <p className={s.certDescription}>{certificate.description}</p>
               <a className={s.certLink} href={certificate.href} target="_blank" rel="noreferrer">Verify credential <ArrowIcon size={14} /></a>
             </div>

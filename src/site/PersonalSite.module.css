@@ -498,7 +498,7 @@
 
 .certPreview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 
-.certFeaturedCopy, .certIdentity, .certRowCopy { min-width: 0; }
+.certFeaturedCopy, .certRowCopy { min-width: 0; }
 
 .certIssuer { color: var(--brick-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
 
@@ -510,7 +510,15 @@
 
 .certLink:hover { color: var(--blue); }
 
-.certRow { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(2rem, 4vw, 4rem); padding: 2rem 0; border-bottom: 2px solid var(--ink); }
+.certRow { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; padding: 2.5rem 0; border-bottom: 2px solid var(--ink); }
+
+.certRowPreview { display: block; width: 100%; min-width: 0; border: 2px solid var(--ink); transition: transform var(--motion-med) var(--motion-ease); }
+
+.certRowPreview:hover { transform: translateY(-2px); }
+
+.certRowPreview img { display: block; width: 100%; height: auto; }
+
+.certRowCopy .certDescription { margin-top: 1.4rem; }
 
 .certRow:last-child { border-bottom: 0; padding-bottom: 0; }
 
@@ -611,7 +619,7 @@
   .publicationText .stack { margin-top: 1.4rem; padding-top: 0; }
   .publicationLinks { margin-top: -0.6rem; }
   .certFeatured, .certRow { grid-template-columns: 1fr; gap: 1.3rem; }
-  .certPreview { max-width: 650px; }
+  .certPreview, .certRowPreview { max-width: 650px; }
   .certRow { padding: 1.8rem 0; }
   .stickyLeft .projVisual { order: 1; position: static; }
   .stickyLeft .projText { order: 2; }

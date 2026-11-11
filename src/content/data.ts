@@ -290,6 +290,10 @@ export const certifications: Certification[] = [
     issued: 'Oct 4, 2026',
     description: 'Used BQL in Excel to define investment universes, screen equities and bonds, compare macro indicators and peer groups, and validate historical and forecast data. The key lesson was turning research questions into repeatable, auditable analytical workflows.',
     href: 'https://portal.bloombergforeducation.com/certificates/RgbTraekyzq2tKLqnzaNtYLQ',
+    preview: {
+      src: '/certificates/bloomberg-spreadsheet-preview.webp',
+      alt: 'Bloomberg Spreadsheet Analysis certificate awarded to Yang Zhang',
+    },
   },
   {
     id: 'bloomberg-market',
@@ -298,6 +302,10 @@ export const certifications: Certification[] = [
     issued: 'Sep 27, 2026',
     description: 'Linked macroeconomic surprises and central-bank policy to rates, FX, bond pricing and equity valuation. Applied Bloomberg Terminal tools to company analysis and portfolio risk, including DCF, factor exposures, tracking error, VaR and scenario analysis.',
     href: 'https://portal.bloombergforeducation.com/certificates/bV6ucEVPi2XjRbWgtJxeCrtQ',
+    preview: {
+      src: '/certificates/bloomberg-market-preview.webp',
+      alt: 'Bloomberg Market Concepts certificate awarded to Yang Zhang',
+    },
   },
   {
     id: 'bloomberg-finance',
@@ -306,6 +314,10 @@ export const certifications: Certification[] = [
     issued: 'Sep 19, 2026',
     description: 'Built a foundation in capital flows, risk–return trade-offs and portfolio construction. Case studies strengthened my approach to investment research, due diligence and risk assessment, including ESG and fraud-related risks.',
     href: 'https://portal.bloombergforeducation.com/certificates/nqai8FLKgE2JP9B626nSX4Fg',
+    preview: {
+      src: '/certificates/bloomberg-finance-preview.webp',
+      alt: 'Bloomberg Finance Fundamentals certificate awarded to Yang Zhang',
+    },
   },
 ]
 
