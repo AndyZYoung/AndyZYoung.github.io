@@ -158,6 +158,16 @@
 
 .heroActions { display: flex; flex-wrap: wrap; gap: 0.7rem; position: relative; z-index: 2; }
 
+.resumeOptions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; position: relative; z-index: 2; }
+
+.resumeOption { display: inline-flex; align-items: stretch; border: 2px solid var(--ink); min-width: 0; }
+
+.resumeLanguage { display: flex; align-items: center; padding: 0.5rem 0.8rem; background: var(--ink); color: var(--paper); font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+
+.resumeAction { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; padding: 0.5rem 0.8rem; border-left: 2px solid var(--ink); font-size: 0.8rem; font-weight: 600; white-space: nowrap; transition: background var(--motion-med) var(--motion-ease), color var(--motion-med) var(--motion-ease); }
+
+.resumeAction:hover { background: var(--blue); color: #fff; }
+
 .btnPrimary, .btnLine {
   display: inline-flex; align-items: center; gap: 0.5rem;
   min-height: 44px; justify-content: center;
@@ -475,6 +485,39 @@
 
 .expRow:nth-child(even) .expHighlights li::before { background: var(--mustard); }
 
+/* CERTIFICATIONS */
+.certifications { padding: var(--section-pad) 0; border-top: 3px solid var(--ink); }
+
+.certifications .projTitle { margin-bottom: 2.5rem; }
+
+.certFeatured { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; padding: 0 0 3rem; border-bottom: 2px solid var(--ink); }
+
+.certPreview { display: block; min-width: 0; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--mustard); margin: 0 10px 10px 0; transition: transform var(--motion-med) var(--motion-ease), box-shadow var(--motion-med) var(--motion-ease); }
+
+.certPreview:hover { transform: translate(-3px, -3px); box-shadow: 13px 13px 0 var(--mustard); }
+
+.certPreview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+
+.certFeaturedCopy, .certIdentity, .certRowCopy { min-width: 0; }
+
+.certIssuer { color: var(--brick-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+
+.certFeaturedTitle { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 1.35rem; }
+
+.certDescription { font-size: clamp(1rem, 0.95rem + 0.13vw, 1.1rem); line-height: 1.62; max-width: 64ch; }
+
+.certLink { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; border-bottom: 2px solid var(--brick); margin-top: 1rem; font-size: 0.88rem; font-weight: 700; transition: color var(--motion-med) var(--motion-ease); }
+
+.certLink:hover { color: var(--blue); }
+
+.certRow { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(2rem, 4vw, 4rem); padding: 2rem 0; border-bottom: 2px solid var(--ink); }
+
+.certRow:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.certRowTitle { font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.16; letter-spacing: -0.02em; max-width: 23ch; }
+
+.certIssued { color: var(--muted); font-size: 0.85rem; margin-top: 0.8rem; }
+
 /* ACTIVITIES */
 .activities { padding: var(--section-pad) 0; border-top: 3px solid var(--ink); }
 
@@ -567,6 +610,9 @@
   .publicationText { display: block; }
   .publicationText .stack { margin-top: 1.4rem; padding-top: 0; }
   .publicationLinks { margin-top: -0.6rem; }
+  .certFeatured, .certRow { grid-template-columns: 1fr; gap: 1.3rem; }
+  .certPreview { max-width: 650px; }
+  .certRow { padding: 1.8rem 0; }
   .stickyLeft .projVisual { order: 1; position: static; }
   .stickyLeft .projText { order: 2; }
   .compactRight .projText { order: 1; }
@@ -590,6 +636,13 @@
   .heroDegree, .heroSchool { display: block; white-space: nowrap; }
   .heroSchool { margin-left: 0; }
   .heroActions { gap: 0.5rem; }
+  .resumeOptions { gap: 0.55rem; }
+  .resumeOption { width: 100%; }
+  .resumeLanguage { flex: 1 1 auto; }
+  .resumeAction { padding-inline: 0.65rem; }
+  .certifications .projTitle { margin-bottom: 1.7rem; }
+  .certFeatured { padding-bottom: 2rem; }
+  .certRow { gap: 0.85rem; }
   .btnPrimary, .btnLine { padding-inline: 1rem; }
   .projTitle { font-size: clamp(2.05rem, 10.5vw, 3rem); }
   .projBlurb { font-size: 1.08rem; }

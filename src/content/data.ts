@@ -19,6 +19,7 @@ export const profile = {
   email: 'xinxin030316@gmail.com',
   resumePreview: '/Yang_Zhang_Resume.pdf',
   resumeDownload: '/Yang_Zhang_Resume.pdf',
+  resumeChinese: '/Yang_Zhang_Resume_CH.pdf',
   links: {
     linkedin: 'https://www.linkedin.com/in/yang-zhang-154088307/',
     handshake: 'https://umich.joinhandshake.com/profiles/yang_zhang',
@@ -260,6 +261,54 @@ export const experience: Experience[] = [
   },
 ]
 
+export type Certification = {
+  id: string
+  title: string
+  issuer: string
+  issued?: string
+  description: string
+  href: string
+  preview?: { src: string; alt: string }
+}
+
+export const certifications: Certification[] = [
+  {
+    id: 'worldquant',
+    title: 'WorldQuant Challenge · Gold Level',
+    issuer: 'WorldQuant BRAIN',
+    description: 'Developed and tested quantitative alpha ideas on the BRAIN platform. This work sharpened my approach to turning market hypotheses into measurable signals, evaluating risk-adjusted performance and turnover, and refining ideas for robustness rather than relying on a single backtest result.',
+    href: '/certificates/WorldQuant_Challenge_Gold.pdf',
+    preview: {
+      src: '/certificates/worldquant-gold-preview.png',
+      alt: 'WorldQuant BRAIN Gold Level certificate awarded to Zhang Yang',
+    },
+  },
+  {
+    id: 'bloomberg-spreadsheet',
+    title: 'Bloomberg Spreadsheet Analysis',
+    issuer: 'Bloomberg for Education',
+    issued: 'Oct 4, 2026',
+    description: 'Used BQL in Excel to define investment universes, screen equities and bonds, compare macro indicators and peer groups, and validate historical and forecast data. The key lesson was turning research questions into repeatable, auditable analytical workflows.',
+    href: 'https://portal.bloombergforeducation.com/certificates/RgbTraekyzq2tKLqnzaNtYLQ',
+  },
+  {
+    id: 'bloomberg-market',
+    title: 'Bloomberg Market Concepts',
+    issuer: 'Bloomberg for Education',
+    issued: 'Sep 27, 2026',
+    description: 'Linked macroeconomic surprises and central-bank policy to rates, FX, bond pricing and equity valuation. Applied Bloomberg Terminal tools to company analysis and portfolio risk, including DCF, factor exposures, tracking error, VaR and scenario analysis.',
+    href: 'https://portal.bloombergforeducation.com/certificates/bV6ucEVPi2XjRbWgtJxeCrtQ',
+  },
+  {
+    id: 'bloomberg-finance',
+    title: 'Bloomberg Finance Fundamentals',
+    issuer: 'Bloomberg for Education',
+    issued: 'Sep 19, 2026',
+    description: 'Built a foundation in capital flows, risk–return trade-offs and portfolio construction. Case studies strengthened my approach to investment research, due diligence and risk assessment, including ESG and fraud-related risks.',
+    href: 'https://portal.bloombergforeducation.com/certificates/nqai8FLKgE2JP9B626nSX4Fg',
+  },
+]
+
 export type Activity = {
   org: string
   role: string
@@ -291,8 +340,9 @@ export const navItems = [
   { id: 'anomaly', index: '03', label: 'Anomaly Detection' },
   { id: 'assistant', index: '04', label: 'Course Assistant' },
   { id: 'publication', index: '05', label: 'Publication' },
-  { id: 'mindspore', index: '06', label: 'MindSpore' },
-  { id: 'activities', index: '07', label: 'Activities' },
+  { id: 'certifications', index: '06', label: 'Certifications' },
+  { id: 'mindspore', index: '07', label: 'MindSpore' },
+  { id: 'activities', index: '08', label: 'Activities' },
 ]
 
 // Each style preview shows the nav design plus the sections that exist in the

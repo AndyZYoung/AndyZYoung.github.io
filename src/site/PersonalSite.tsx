@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, MotionConfig } from 'framer-motion'
 import { useLenis, scrollToId } from '../hooks/useLenis'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { YouTube } from '../components/YouTube'
 import { ProjectDiagram } from '../components/ProjectDiagram'
 import { LinkedInIcon, HandshakeIcon, GitHubIcon, ArrowIcon, DocIcon, DownloadIcon } from '../components/Icons'
-import { profile, about, education, experience, projects, activities, navItems } from '../content/data'
+import { profile, about, education, experience, projects, certifications, activities, navItems } from '../content/data'
 import s from './PersonalSite.module.css'
 
 const slideIn = (from: number, delay = 0) => ({
@@ -31,6 +31,50 @@ const scrollToSection = (id: string) => {
     ? document.querySelector<HTMLElement>(`.${s.nav}`)?.getBoundingClientRect().height ?? 0
     : 0
   scrollToId(id, navHeight ? -(navHeight + 16) : 0)
+}
+
+function CertificationsSection() {
+  const [featured, ...others] = certifications
+
+  return (
+    <section id="certifications" className={s.certifications} aria-labelledby="certifications-title">
+      <div className={s.projectHead}>
+        <span className={s.projIndex}>{sectionNumber('certifications')}</span>
+        <span className={s.tag}>Quantitative Finance &amp; Market Research</span>
+      </div>
+      <motion.h2 id="certifications-title" className={s.projTitle} {...rise(0)}>Certifications</motion.h2>
+
+      {featured && (
+        <motion.article className={s.certFeatured} {...rise(0.04)}>
+          <a className={s.certPreview} href={featured.href} target="_blank" rel="noreferrer" aria-label="View WorldQuant Gold Level certificate PDF">
+            {featured.preview && <img src={featured.preview.src} alt={featured.preview.alt} />}
+          </a>
+          <div className={s.certFeaturedCopy}>
+            <p className={s.certIssuer}>{featured.issuer}</p>
+            <h3 className={s.certFeaturedTitle}>{featured.title}</h3>
+            <p className={s.certDescription}>{featured.description}</p>
+            <a className={s.certLink} href={featured.href} target="_blank" rel="noreferrer">View certificate <ArrowIcon size={14} /></a>
+          </div>
+        </motion.article>
+      )}
+
+      <div className={s.certRows}>
+        {others.map((certificate, index) => (
+          <motion.article key={certificate.id} className={s.certRow} {...rise(0.06 + index * 0.05)}>
+            <div className={s.certIdentity}>
+              <p className={s.certIssuer}>{certificate.issuer}</p>
+              <h3 className={s.certRowTitle}>{certificate.title}</h3>
+              {certificate.issued && <p className={s.certIssued}>Issued {certificate.issued}</p>}
+            </div>
+            <div className={s.certRowCopy}>
+              <p className={s.certDescription}>{certificate.description}</p>
+              <a className={s.certLink} href={certificate.href} target="_blank" rel="noreferrer">Verify credential <ArrowIcon size={14} /></a>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 export default function PersonalSite() {
@@ -154,8 +198,18 @@ export default function PersonalSite() {
             <motion.div className={s.heroActions} {...rise(0.28)}>
               <a className={s.btnPrimary} href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon size={15} /></a>
               <a className={s.btnLine} href={profile.links.handshake} target="_blank" rel="noreferrer">Handshake</a>
-              <a className={s.btnLine} href={profile.resumePreview} target="_blank" rel="noreferrer"><DocIcon size={14} /> Preview resume</a>
-              <a className={s.btnLine} href={profile.resumeDownload} download><DownloadIcon size={14} /> Download resume</a>
+            </motion.div>
+            <motion.div className={s.resumeOptions} {...rise(0.34)}>
+              <div className={s.resumeOption} role="group" aria-label="English resume">
+                <span className={s.resumeLanguage}>English resume</span>
+                <a className={s.resumeAction} href={profile.resumePreview} target="_blank" rel="noreferrer"><DocIcon size={14} /> Preview</a>
+                <a className={s.resumeAction} href={profile.resumeDownload} download="Yang_Zhang_Resume_Eng.pdf"><DownloadIcon size={14} /> Download</a>
+              </div>
+              <div className={s.resumeOption} role="group" aria-label="Chinese resume">
+                <span className={s.resumeLanguage}>中文简历</span>
+                <a className={s.resumeAction} href={profile.resumeChinese} target="_blank" rel="noreferrer"><DocIcon size={14} /> Preview</a>
+                <a className={s.resumeAction} href={profile.resumeChinese} download="Yang_Zhang_Resume_CH.pdf"><DownloadIcon size={14} /> Download</a>
+              </div>
             </motion.div>
           </div>
           <button className={s.scrollHint} onClick={() => scrollToSection('about')}>Scroll ↓</button>
@@ -271,7 +325,8 @@ export default function PersonalSite() {
 
           if (mediaColumnDiagram) {
             return (
-              <section key={p.id} id={p.id} className={s.project}>
+              <Fragment key={p.id}>
+              <section id={p.id} className={s.project}>
                 <div className={s.projectHead}>
                   <span className={s.projIndex}>{sectionNumber(p.id)}</span>
                   <span className={s.tag}>{p.kind}</span>
@@ -306,6 +361,8 @@ export default function PersonalSite() {
                   )}
                 </div>
               </section>
+              {p.id === 'publication' && <CertificationsSection />}
+              </Fragment>
             )
           }
 
